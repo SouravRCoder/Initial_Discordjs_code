@@ -16,7 +16,7 @@ const { Users, CurrencyShop } = require('./dbObjects.js');
 const {currency , addBalance} = require('./Helperfunc.js');
 
 // Create a new client instance
-const client = new Client({ intents: [GatewayIntentBits.Guilds,GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
+const client = new Client({ intents: [GatewayIntentBits.Guilds,GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent , GatewayIntentBits.GuildVoiceStates] });
 
 
 
