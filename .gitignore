@@ -4,3 +4,6 @@
 /.vscode
 database.sqlite
 test.js
+chatonguild.js
+createguildinvite.js
+testserver.js

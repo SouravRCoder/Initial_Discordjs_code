@@ -9,24 +9,26 @@ module.exports = {
         .setDescription('Join into VC'),
 
     async execute(interaction) {
-        const connection = joinVoiceChannel({
-            channelId: interaction.channel.id,
-            guildId: interaction.channel.guild.id,
-            adapterCreator: interaction.channel.guild.voiceAdapterCreator,
-        });
+        
 
-        const voiceChannelId = interaction.voiceChannelId
+        const voiceChannelId = interaction.member.voice.channel
+        // console.log(voiceChannelId);
 
-        // if (voiceChannelId) {
-        //     console.log(`User is in voice channel: ${voiceChannelId}`);
-        // } else {
-        //     console.log("User is not in a voice channel.");
-        // }
+        if (voiceChannelId) {
 
+            const connection = joinVoiceChannel({
+                channelId: voiceChannelId.id,
+                guildId: voiceChannelId.guild.id,
+                adapterCreator: voiceChannelId.guild.voiceAdapterCreator,
+            });
+            connection.on(VoiceConnectionStatus.Ready, (oldState, newState) => {
+                console.log('The connection has entered the Ready state - ready to play audio!');
+                interaction.reply({ content: `Successfully Connected in VC Channel!!`});
+            });
 
-        connection.on(VoiceConnectionStatus.Ready, (oldState, newState) => {
-            console.log('The connection has entered the Ready state - ready to play audio!');
-            interaction.reply({ content: `Successfully Connected in VC Channel!!`});
-        });
+        } else {
+            interaction.reply({ content: `You are not in any Voice channel!`});
+        }
+
     }
 }

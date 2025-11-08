@@ -12,7 +12,7 @@ module.exports = {
         const connection = getVoiceConnection(interaction.guild.id);
 
 
-
+        
         connection.destroy();
         
         if (VoiceConnectionStatus.Destroyed){

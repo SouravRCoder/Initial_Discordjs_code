@@ -18,4 +18,8 @@
 
 // channel.send({ embeds: [exampleEmbed] });
 
-console.log('C:\\')
+const ytdl = require('ytdl-core');
+
+console.log(ytdl)
+
+ytdl('https://www.youtube.com/watch?v=c-FKlE3_kHo&list=PL4fGSI1pDJn5JXkyIohg2RstsbL2SnRew&ab_channel=GuruRandhawa', { filterFormats: 'mp3' });

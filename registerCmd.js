@@ -31,7 +31,7 @@ for (const folder of commandFolders) {
 // Construct and prepare an instance of the REST module
 const rest = new REST().setToken(process.env.Token);
 
-// rest.put(Routes.applicationCommands(process.env.clientId), { body: [] })
+// rest.put(Routes.applicationCommands(process.env.clientId), { body:[] })
 // 	.then(() => console.log('Successfully deleted all application commands.'))
 // 	.catch(console.error);
 
@@ -39,7 +39,7 @@ const rest = new REST().setToken(process.env.Token);
 	// .then(() => console.log('Successfully deleted all guild commands.'))
 	// .catch(console.error);
 
-// and deploy your commands!
+// and deploy your commands!s
 (async () => {
   try {
   	console.log(`Started refreshing ${commands.length} application (/) commands.`);
